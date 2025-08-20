@@ -66,7 +66,7 @@ app.delete("/alunos/:id", (req, res) => {
     const { id } = req.params;
     const index = alunos.findIndex(aluno => aluno.id == id);
     if (index === -1) {
-        return res.status(404).json({ error: "Aluno deletado" });
+        return res.status(404).json({ error: "Aluno não encontrado" });
     }
     alunos.splice(index, 1);
     res.status(204).send();
